@@ -33,7 +33,7 @@ services:
         export OIDC_CLIENT_SECRET="$$(cat /run/secrets/norish-oidc-client-secret)"
         export MASTER_KEY="$$OIDC_CLIENT_SECRET"
         export AI_API_KEY="$$(cat /run/secrets/openrouter-api-key)"
-        exec node --import tsx /app/apps/web/server/index.ts
+        exec node --max-semi-space-size=4 --optimize-for-size --import /app/compiled-workspace-hooks.mjs /app/apps/web/server/index.js
     healthcheck:
       test: [ "CMD-SHELL", 'node -e "require(''http'').get(''http://localhost:3000/api/v1/health'', r => process.exit(r.statusCode===200?0:1))"' ]
       interval: 1m

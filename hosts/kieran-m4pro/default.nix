@@ -43,6 +43,8 @@ in
       sshGuard = false;
     };
 
+    programs.claude-code.enable = true;
+
     launchd.agents.sunshine = {
       enable = true;
       config = {
@@ -75,6 +77,7 @@ in
       "daisydisk"
       "adguard"
       "claude"
+      "claude-code"
       "dolphin"
       "sf-symbols"
       "conductor"

@@ -34,5 +34,6 @@ in
     programs.rex = {
       enable = true;
     };
+    programs.claude-code.enable = true;
   };
 }

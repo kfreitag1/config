@@ -31,6 +31,7 @@ in
       enable = true;
       sshGuard = false;
     };
+    programs.claude-code.enable = true;
   };
 
   boot.loader.systemd-boot.enable = true;

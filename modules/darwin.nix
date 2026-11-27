@@ -41,7 +41,10 @@
       }
     ];
     casks = [
-      "karabiner-elements"
+      {
+        name = "karabiner-elements";
+        greedy = true;
+      }
       "rectangle-pro"
       "zed"
       "obsidian"

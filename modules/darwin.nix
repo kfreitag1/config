@@ -8,6 +8,8 @@
   ];
 
   environment.shellAliases.rebuild = "sudo -E darwin-rebuild switch --flake ~/config";
+  # nix-darwin only sets aliases in /etc/zprofile, which non-login shells skip
+  programs.zsh.interactiveShellInit = config.system.build.setAliases.text;
 
   kieran.age.secretDefaults = {
     mode = "400";

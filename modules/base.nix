@@ -51,6 +51,7 @@
       yazi
       starship
       gh
+      imagemagick
 
       # External dependencies required by kickstart.nvim
       ripgrep

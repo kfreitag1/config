@@ -59,6 +59,7 @@ function y() {
     command rm -f -- "$tmp"
 }
 alias cld='claude --dangerously-skip-permissions'
+alias leetcode='nvim leetcode.nvim'
 
 # per-profile drop-ins (home-manager links one per machine)
 for f in "$ZDOTDIR"/zshrc.d/*.zsh(N); do source "$f"; done

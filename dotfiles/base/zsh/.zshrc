@@ -36,6 +36,7 @@ zle -N zle-line-init
 
 
 eval "$(starship init zsh)"
+eval "$(direnv hook zsh)"
 
 if [ -r /run/agenix/github-token ]; then
   export GH_TOKEN="$(cat /run/agenix/github-token)"

@@ -49,8 +49,6 @@ in
       sshGuard = false;
     };
 
-    programs.claude-code.enable = true;
-
     launchd.agents.sunshine = {
       enable = true;
       config = {

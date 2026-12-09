@@ -80,6 +80,12 @@ in
       "${repoRoot}/hosts/homeserver/docker/jellyfin/jellyfin/config/log"
       "${repoRoot}/hosts/homeserver/docker/arr/*/config/logs"
       "${repoRoot}/hosts/homeserver/docker/arr/*/config/Backups"
+      "${repoRoot}/hosts/homeserver/docker/arr/*/config/MediaCover"
+      "${repoRoot}/hosts/homeserver/docker/bookorbit/data/app/.kepub-cache"
+      "${repoRoot}/hosts/homeserver/docker/bookorbit/data/app/covers"
+      "${repoRoot}/hosts/homeserver/docker/paseo/data/.paseo/models"
+      "${repoRoot}/hosts/homeserver/docker/paseo/data/.paseo/*.log"
+      "${repoRoot}/hosts/homeserver/docker/profilarr/config/backups"
 
       # live database data
       "${repoRoot}/hosts/homeserver/docker/immich/postgres"
@@ -101,6 +107,11 @@ in
       "/mnt/storage/media/movies"
       "/mnt/storage/media/tv"
       "/mnt/storage/media/usenet"
+
+      # slskd download staging; aurral moves imported tracks out to
+      # /mnt/storage/media/music/downloads/aurral, so anything left here is
+      # either already duplicated in the library or an incomplete transfer
+      "/mnt/storage/media/music/downloads/slskd"
     ];
     pruneOpts = [
       "--keep-daily 7"

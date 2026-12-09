@@ -9,6 +9,21 @@ in
 {
   imports = [ ../../modules/darwin.nix ];
 
+  # Power assertions cannot prevent lid-close sleep and SleepDisabled has no per-power-source variant
+  launchd.daemons.rex-sleep = {
+    script = ''
+      if /usr/bin/pmset -g ps | /usr/bin/grep -q "'AC Power'"; then
+        /usr/bin/pmset -a disablesleep 1
+      else
+        /usr/bin/pmset -a disablesleep 0
+      fi
+    '';
+    serviceConfig = {
+      RunAtLoad = true;
+      StartInterval = 30;
+    };
+  };
+
   nix.gc = {
     automatic = true;
     options = "--delete-older-than 14d";

@@ -185,11 +185,7 @@
   },
   "ui_font_size": 15.0,
   "buffer_font_size": 13.0,
-  "theme": {
-    "mode": "dark",
-    "light": "One Light",
-    "dark": "Catppuccin Mocha - No Italics",
-  },
+  "theme": "Catppuccin Mocha - No Italics",
   "theme_overrides": {
     "Catppuccin Mocha - No Italics": {
       "border.transparent": "#00000000",

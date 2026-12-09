@@ -19,7 +19,7 @@
       flake = false;
     };
 
-    rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
   };
 
   outputs = inputs@{ self, nixpkgs, nix-darwin, agenix, home-manager, sunshine, rex }: {

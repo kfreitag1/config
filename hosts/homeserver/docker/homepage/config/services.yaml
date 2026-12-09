@@ -96,6 +96,10 @@
             href: https://stacks.kfreitag.ca
             icon: docker
             description: Stacks
+      - Backrest:
+            href: https://backrest.kfreitag.ca
+            icon: backrest
+            description: Backup browser
       - Pocket ID:
             href: https://id.kfreitag.ca
             icon: pocket-id

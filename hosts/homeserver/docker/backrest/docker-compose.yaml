@@ -1,0 +1,27 @@
+services:
+    backrest:
+        image: ghcr.io/garethgeorge/backrest:latest
+        container_name: backrest
+        restart: always
+        volumes:
+            - ./data:/data
+            - ./config:/config
+            - ./cache:/cache
+            - /run/agenix/restic-repo-password:/run/secrets/restic-repo-password:ro
+        env_file:
+            - /run/agenix/restic-b2-env
+        environment:
+            - BACKREST_DATA=/data
+            - BACKREST_CONFIG=/config/config.json
+            - XDG_CACHE_HOME=/cache
+            - RESTIC_PASSWORD_FILE=/run/secrets/restic-repo-password
+        labels:
+            caddy: backrest.kfreitag.ca
+            caddy.reverse_proxy: "{{upstreams 9898}}"
+            caddy.import: tinyauth_forwarder *
+        networks:
+            - caddy_network
+
+networks:
+    caddy_network:
+        external: true

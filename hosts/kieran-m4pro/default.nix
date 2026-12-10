@@ -90,7 +90,6 @@ in
       "blackhole-2ch"
       "whatsapp"
       "comfy"
-      "dolphin"
       "markedit"
       "yaak"
       "qbittorrent"

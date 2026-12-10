@@ -9,8 +9,6 @@ services:
         environment:
             - APP_URL=https://id.kfreitag.ca
             - TRUST_PROXY=true
-            - PUID=1000
-            - PGID=1000
             - ENCRYPTION_KEY_FILE=/run/secrets/pocket-id-encryption-key
             - APP_NAME=Rhodhouse ID
             - SESSION_DURATION=2880 # 2 days

@@ -17,33 +17,34 @@ let
 
   unique = list: builtins.attrNames (builtins.listToAttrs (map (k: { name = k; value = null; }) list));
 
-  personal = [ "kieran-m4pro" "kieran-nixos-vm" "homeserver" ];
+  homeserver = [ "homeserver" ];
+  personal = [ "kieran-m4pro" "kieran-nixos-vm" ] ++ homeserver;
   all = [ "kieran-work" ] ++ personal;
 
   secretHosts = {
     "github-token" = all;
     "openrouter-api-key" = personal;
 
-    "cloudflare-api-key" = personal;
-    "pocket-id-encryption-key" = personal;
-    "aurral-oidc-client-secret" = personal;
-    "admin-apps-oidc-client-secret" = personal;
-    "immich-db-pass" = personal;
-    "simple-gym-pass" = personal;
-    "simple-gym-oidc-client-secret" = personal;
-    "paperless-oidc-client-secret" = personal;
-    "profilarr-oidc-client-secret" = personal;
-    "paseo-password" = personal;
-    "hoser-shop-api-secret" = personal;
-    "open-webui-oidc-client-secret" = personal;
-    "stacky-oidc-client-secret" = personal;
-    "simple-transfer-oidc-client-secret" = personal;
-    "norish-oidc-client-secret" = personal;
-    "karakeep-oidc-client-secret" = personal;
-    "karakeep-nextauth-secret" = personal;
-    "karakeep-meili-master-key" = personal;
-    "restic-b2-env" = personal;
-    "restic-repo-password" = personal;
+    "cloudflare-api-key" = homeserver;
+    "pocket-id-encryption-key" = homeserver;
+    "aurral-oidc-client-secret" = homeserver;
+    "admin-apps-oidc-client-secret" = homeserver;
+    "immich-db-pass" = homeserver;
+    "simple-gym-pass" = homeserver;
+    "simple-gym-oidc-client-secret" = homeserver;
+    "paperless-oidc-client-secret" = homeserver;
+    "profilarr-oidc-client-secret" = homeserver;
+    "paseo-password" = homeserver;
+    "hoser-shop-api-secret" = homeserver;
+    "open-webui-oidc-client-secret" = homeserver;
+    "stacky-oidc-client-secret" = homeserver;
+    "simple-transfer-oidc-client-secret" = homeserver;
+    "norish-oidc-client-secret" = homeserver;
+    "karakeep-oidc-client-secret" = homeserver;
+    "karakeep-nextauth-secret" = homeserver;
+    "karakeep-meili-master-key" = homeserver;
+    "restic-b2-env" = homeserver;
+    "restic-repo-password" = homeserver;
   };
 in
 builtins.listToAttrs (map (name: {

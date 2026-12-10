@@ -6,7 +6,7 @@ Repo must live at `~/config`
 
 `hosts/<name>/default.nix` backs the matching flake output
 
-`rebuild` rebuilds the current host (`--impure` on NixOS)
+`rebuild` rebuilds the current host
 
 Dotfiles under `dotfiles/` are symlinked from the live checkout, so edits apply without a rebuild (`dotfiles/base` shared, later overlays win)
 

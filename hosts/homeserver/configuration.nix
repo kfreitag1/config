@@ -156,7 +156,7 @@
   boot.loader.systemd-boot.configurationLimit = 3;
 
   environment.shellAliases = {
-    rebuild = "sudo nixos-rebuild switch --impure --flake ~/config";
+    rebuild = "sudo nixos-rebuild switch --flake ~/config";
     update = "nix flake --extra-experimental-features \"nix-command flakes\" update --flake ~/config/flake.nix";
   };
 

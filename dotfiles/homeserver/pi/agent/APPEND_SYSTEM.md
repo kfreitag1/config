@@ -8,7 +8,7 @@ This is a live production NixOS server serving Kieran's household (media, photos
 - AMD Ryzen 7 8745HS (8c/16t), 64 GB RAM
 - 120 GB NVMe for the OS, 960 GB SATA SSD at `/mnt/cache` (xfs, also the Docker data-root), 12 TB HDD at `/mnt/disk1` merged into `/mnt/storage` by mergerfs
 - LAN IP 192.168.1.100 on `enp3s0`, Tailscale IP 100.111.101.127, timezone America/Vancouver, primary user `kieran`
-- Rebuild with `rebuild` (`sudo nixos-rebuild switch --impure --flake ~/config`); bump inputs with `nix flake update`
+- Rebuild with `rebuild` (`sudo nixos-rebuild switch --flake ~/config`); bump inputs with `nix flake update`
 
 ## Services
 

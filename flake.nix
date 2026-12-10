@@ -46,12 +46,6 @@
       specialArgs = { inherit inputs; hostName = "homeserver"; };
     };
 
-    nixosConfigurations."kieran-nixos-t2" = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      modules = [ ./hosts/kieran-nixos-t2 ];
-      specialArgs = { inherit inputs; hostName = "kieran-nixos-t2"; };
-    };
-
     nixosConfigurations."kieran-nixos-vm" = nixpkgs.lib.nixosSystem {
       system = "aarch64-linux";
       modules = [ ./hosts/kieran-nixos-vm ];

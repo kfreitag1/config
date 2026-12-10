@@ -1,14 +1,21 @@
 let
-  hostKeys = {
-    kieran-m4pro = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICQzXCHZhk/rHUSLI8+E5lNM3O1ZoZWUjyOPZG7Ivb5u kieran@Mac-2.lan";
-    kieran-nixos-vm = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICQzXCHZhk/rHUSLI8+E5lNM3O1ZoZWUjyOPZG7Ivb5u kieran@Mac-2.lan";
+  keys = {
+    kieran-mac = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICQzXCHZhk/rHUSLI8+E5lNM3O1ZoZWUjyOPZG7Ivb5u kieran@Mac-2.lan";
+    kieran-nixos = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEG2TpITPEazCINcPbeY6zndBWAoZRNSfRD9rhWI96iu kieran@nixos";
     kieran-work = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKH56JrMAb3Tke2I1Oj1trLEnKwhb4IZDg6eClVQ3NyQ kieran@kieran-work.lan";
-    homeserver = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAcM3fGjT0HJ2ApA0m/6oyFJV9HBJk/9JzhB3P0IVdOu root@homeserver";
+    homeserver-host = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAcM3fGjT0HJ2ApA0m/6oyFJV9HBJk/9JzhB3P0IVdOu root@homeserver";
   };
 
-  userKeys = {
-    kieran = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEG2TpITPEazCINcPbeY6zndBWAoZRNSfRD9rhWI96iu kieran@nixos";
+  hostIdentities = {
+    kieran-m4pro = keys.kieran-mac;
+    kieran-nixos-vm = keys.kieran-mac;
+    kieran-work = keys.kieran-work;
+    homeserver = keys.homeserver-host;
   };
+
+  editors = [ keys.kieran-nixos keys.kieran-mac ];
+
+  unique = list: builtins.attrNames (builtins.listToAttrs (map (k: { name = k; value = null; }) list));
 
   personal = [ "kieran-m4pro" "kieran-nixos-vm" "homeserver" ];
   all = [ "kieran-work" ] ++ personal;
@@ -43,6 +50,6 @@ builtins.listToAttrs (map (name: {
   name = "${name}.age";
   value = {
     hosts = secretHosts.${name};
-    publicKeys = map (h: hostKeys.${h}) secretHosts.${name} ++ [ userKeys.kieran ];
+    publicKeys = unique (map (h: hostIdentities.${h}) secretHosts.${name} ++ editors);
   };
 }) (builtins.attrNames secretHosts))

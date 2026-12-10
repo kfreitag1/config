@@ -5,7 +5,7 @@
     editor = nvim
     pager = ~/.config/git/delta-pager
 [interactive]
-    diffFilter = delta --color-only
+    diffFilter = /run/current-system/sw/bin/delta --color-only
 [delta]
     navigate = true
     line-numbers = false

@@ -95,5 +95,13 @@ in
 
     xdg.enable = true;
     xdg.configFile = links cfg.shared.sourceDir cfg.shared.checkout // overlayLinks;
+
+    home.file.".claude/CLAUDE.md" = {
+      force = true;
+      text = ''
+        @${config.xdg.configHome}/pi/agent/AGENTS.md
+        @${config.xdg.configHome}/pi/agent/APPEND_SYSTEM.md
+      '';
+    };
   };
 }

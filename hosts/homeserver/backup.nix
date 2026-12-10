@@ -60,8 +60,8 @@ in
   services.restic.backups.full = {
     initialize = true;
     repository = "b2:kieran-freitag-home-server-backup:restic";
-    passwordFile = "/run/agenix/restic-repo-password";
-    environmentFile = "/run/agenix/restic-b2-env";
+    passwordFile = config.age.secrets.restic-repo-password.path;
+    environmentFile = config.age.secrets.restic-b2-env.path;
     timerConfig = {
       OnCalendar = "*-*-* 03:00:00";
       Persistent = true;

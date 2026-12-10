@@ -16,7 +16,7 @@
 
 set -eu
 
-TEC_BIN="/Users/kieran/.local/state/tec/profiles/base/current/global/bin"
+TEC_BIN="$HOME/.local/state/tec/profiles/base/current/global/bin"
 SHADOWENV="$TEC_BIN/shadowenv"
 export PATH="$TEC_BIN:$PATH"
 

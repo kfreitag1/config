@@ -150,7 +150,7 @@
   nix.gc = {
     automatic = true;
     dates = "weekly";
-    options = "--delete-older-than 3";
+    options = "--delete-older-than 3d";
   };
 
   boot.loader.systemd-boot.configurationLimit = 3;

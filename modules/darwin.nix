@@ -18,14 +18,6 @@
   };
   age.identityPaths = [ "/Users/${config.kieran.primaryUser}/.ssh/id_ed25519" ];
 
-  system.activationScripts.postActivation.text = ''
-    if [ -r ${config.age.secrets.github-token.path} ]; then
-      ( umask 077
-        printf 'access-tokens = github.com=%s\n' \
-          "$(cat ${config.age.secrets.github-token.path})" > /etc/nix/access-tokens.conf )
-    fi
-  '';
-
   environment.systemPackages = with pkgs; [
     nodejs_24
     go

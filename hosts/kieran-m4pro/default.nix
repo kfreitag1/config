@@ -2,9 +2,7 @@
 let
   homeDir = config.users.users.${config.kieran.primaryUser}.home;
   repoRoot = "${homeDir}/config";
-  sunshine = pkgs.callPackage ../../packages/sunshine {
-    src = inputs.sunshine;
-  };
+  sunshine = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.sunshine-fork;
 in
 {
   imports = [ ../../modules/darwin.nix ];

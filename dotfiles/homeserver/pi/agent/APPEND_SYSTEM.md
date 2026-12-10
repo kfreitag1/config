@@ -14,7 +14,7 @@ This is a live production NixOS server serving Kieran's household (media, photos
 
 - ~30 Docker Compose stacks under `hosts/homeserver/docker/<stack>/`, each run as a systemd unit `docker-compose-<stack>` (see `docker.nix`)
 - Compose files are discovered from the flake (store) copy, so a new stack only activates after its files are committed
-- All containers join the `caddy_network`; caddy reverse-proxies everything and `caddy-reload` reloads its config
+- All containers join the `caddy_network`; caddy-docker-proxy builds its routes from container labels and reloads on its own
 - Major stacks: immich, jellyfin, paperless, home-assistant, karakeep, arr stack (sonarr/radarr/bazarr/prowlarr/sabnzbd/seerr), uptime-kuma, pocket-id, open-web-ui, bookorbit, norish, simple-gym, audiobookshelf
 - Samba (`rhodhouse-server`) shares `/mnt/storage` (`storage`) and Time Machine backups; printing is set up via `printing.nix`
 

@@ -141,10 +141,6 @@
     go
     pi-coding-agent
     restic
-    (pkgs.writeShellScriptBin "caddy-reload" ''
-      caddy_container_id=$(${pkgs.docker}/bin/docker ps | ${pkgs.gnugrep}/bin/grep caddy | ${pkgs.gawk}/bin/awk '{print $1;}')
-      ${pkgs.docker}/bin/docker exec $caddy_container_id caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
-    '')
   ];
 
   nix.gc = {

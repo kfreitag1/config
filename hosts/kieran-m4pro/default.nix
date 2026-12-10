@@ -99,6 +99,7 @@ in
       "dbeaver-community"
       "utm"
       "betterdisplay"
+      "zed-delta"
     ];
     brews = [
       "openfst"

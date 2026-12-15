@@ -6,7 +6,9 @@ Repo must live at `~/config`
 
 `hosts/<name>/default.nix` backs the matching flake output
 
-`rebuild` rebuilds the current host
+`rebuild` rebuilds the current host. Verify first with `nix build .#darwinConfigurations.<host>.system` or `nix build .#nixosConfigurations.<host>.config.system.build.toplevel` (hosts: kieran-m4pro, kieran-work, homeserver, kieran-nixos-vm)
+
+The flake only sees git-tracked files, so `git add` new files before building
 
 Dotfiles under `dotfiles/` are symlinked from the live checkout, so edits apply without a rebuild (`dotfiles/base` shared, later overlays win)
 

@@ -37,6 +37,7 @@
     environment.variables = {
       ZDOTDIR = "$HOME/.config/zsh";
       PI_CODING_AGENT_DIR = "$HOME/.config/pi/agent";
+      CLAUDE_CONFIG_DIR = "$HOME/.config/claude";
       EDITOR = "nvim";
     };
 

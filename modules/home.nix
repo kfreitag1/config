@@ -23,6 +23,7 @@ let
 
   # Configs that apps rewrite while running; replace on activation instead of aborting
   force = [
+    "claude/settings.json"
     "karabiner/karabiner.json"
     "pi/agent/settings.json"
     "sunshine/apps.json"
@@ -94,14 +95,16 @@ in
     home.stateVersion = "25.05";
 
     xdg.enable = true;
-    xdg.configFile = links cfg.shared.sourceDir cfg.shared.checkout // overlayLinks;
-
-    home.file.".claude/CLAUDE.md" = {
-      force = true;
-      text = ''
-        @${config.xdg.configHome}/pi/agent/AGENTS.md
-        @${config.xdg.configHome}/pi/agent/APPEND_SYSTEM.md
-      '';
+    xdg.configFile = links cfg.shared.sourceDir cfg.shared.checkout // overlayLinks // {
+      "claude/CLAUDE.md" = {
+        force = true;
+        text = lib.concatMapStrings (f: "@${config.xdg.configHome}/pi/agent/${f}\n") (
+          [ "AGENTS.md" ]
+          ++ lib.optional (lib.any (d: builtins.pathExists (d + "/pi/agent/APPEND_SYSTEM.md")) (
+            [ cfg.shared.sourceDir ] ++ map (o: o.sourceDir) cfg.overlays
+          )) "APPEND_SYSTEM.md"
+        );
+      };
     };
   };
 }

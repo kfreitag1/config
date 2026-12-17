@@ -97,6 +97,7 @@ in
       "utm"
       "betterdisplay"
       "zed-delta"
+      "markviewer"
     ];
     brews = [
       "openfst"

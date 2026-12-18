@@ -14,20 +14,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    sunshine = {
-      url = "git+https://github.com/kfreitag1/Sunshine?ref=fix/macos-4k60&submodules=1";
-      flake = false;
-    };
-
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
   };
 
-  outputs = inputs@{ self, nixpkgs, nix-darwin, agenix, home-manager, sunshine, rex }: {
-    packages.aarch64-darwin.sunshine-fork =
-      nixpkgs.legacyPackages.aarch64-darwin.callPackage ./packages/sunshine {
-        src = inputs.sunshine;
-      };
-
+  outputs = inputs@{ self, nixpkgs, nix-darwin, agenix, home-manager, rex }: {
     darwinConfigurations."kieran-m4pro" = nix-darwin.lib.darwinSystem {
       system = "aarch64-darwin";
       modules = [ ./hosts/kieran-m4pro ];

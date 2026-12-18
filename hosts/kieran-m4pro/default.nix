@@ -1,8 +1,7 @@
-{ config, inputs, pkgs, ... }:
+{ config, pkgs, ... }:
 let
   homeDir = config.users.users.${config.kieran.primaryUser}.home;
   repoRoot = "${homeDir}/config";
-  sunshine = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.sunshine-fork;
 in
 {
   imports = [ ../../modules/darwin.nix ];
@@ -46,21 +45,6 @@ in
       enable = true;
       sshGuard = false;
     };
-
-    launchd.agents.sunshine = {
-      enable = true;
-      config = {
-        ProgramArguments = [ "${sunshine}/bin/sunshine" ];
-        RunAtLoad = true;
-        KeepAlive = { SuccessfulExit = false; };
-        ProcessType = "Interactive";
-        LimitLoadToSessionType = "Aqua";
-        WorkingDirectory = homeDir;
-        StandardOutPath = "${homeDir}/Library/Logs/sunshine.log";
-        StandardErrorPath = "${homeDir}/Library/Logs/sunshine.err.log";
-        ThrottleInterval = 10;
-      };
-    };
   };
 
   environment.systemPackages = with pkgs; [
@@ -70,7 +54,6 @@ in
     corepack_24
     docker
     clang-tools
-    sunshine
   ];
 
   homebrew = {

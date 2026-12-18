@@ -35,11 +35,5 @@
       modules = [ ./hosts/homeserver ];
       specialArgs = { inherit inputs; hostName = "homeserver"; };
     };
-
-    nixosConfigurations."kieran-nixos-vm" = nixpkgs.lib.nixosSystem {
-      system = "aarch64-linux";
-      modules = [ ./hosts/kieran-nixos-vm ];
-      specialArgs = { inherit inputs; hostName = "kieran-nixos-vm"; };
-    };
   };
 }

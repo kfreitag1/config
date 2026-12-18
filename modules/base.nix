@@ -71,7 +71,6 @@
       inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
     ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
       gcc
-      wl-clipboard
     ];
 
     programs.zsh.enable = true;

@@ -6,7 +6,7 @@ Repo must live at `~/config`
 
 `hosts/<name>/default.nix` backs the matching flake output
 
-`rebuild` rebuilds the current host. Verify first with `nix build .#darwinConfigurations.<host>.system` or `nix build .#nixosConfigurations.<host>.config.system.build.toplevel` (hosts: kieran-m4pro, kieran-work, homeserver, kieran-nixos-vm)
+`rebuild` rebuilds the current host. Verify first with `nix build .#darwinConfigurations.<host>.system` or `nix build .#nixosConfigurations.<host>.config.system.build.toplevel` (hosts: kieran-m4pro, kieran-work, homeserver)
 
 The flake only sees git-tracked files, so `git add` new files before building
 

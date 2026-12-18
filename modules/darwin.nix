@@ -16,7 +16,7 @@
     owner = config.kieran.primaryUser;
     group = "staff";
   };
-  age.identityPaths = [ "/Users/${config.kieran.primaryUser}/.ssh/id_ed25519" ];
+  age.identityPaths = [ "/Users/${config.kieran.primaryUser}/.config/age/key.txt" ];
 
   environment.systemPackages = with pkgs; [
     nodejs_24

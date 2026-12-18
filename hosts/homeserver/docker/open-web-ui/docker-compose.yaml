@@ -5,12 +5,15 @@ services:
     volumes:
       - ./data:/app/backend/data
       - /run/agenix/open-webui-oidc-client-secret:/run/secrets/open-webui-oidc-client-secret:ro
+      - /run/agenix/open-webui-secret-key:/run/secrets/open-webui-secret-key:ro
+      - /run/agenix/openrouter-chat:/run/secrets/openrouter-chat:ro
     command:
       - sh
       - -c
       - |
         export OAUTH_CLIENT_SECRET="$$(cat /run/secrets/open-webui-oidc-client-secret)"
-        export WEBUI_SECRET_KEY="$$(cat /run/secrets/open-webui-oidc-client-secret)"
+        export WEBUI_SECRET_KEY="$$(cat /run/secrets/open-webui-secret-key)"
+        OPENROUTER_API_KEY="$$(cat /run/secrets/openrouter-chat)" python3 -c 'import json, os, sqlite3; db = sqlite3.connect("/app/backend/data/webui.db"); db.execute("UPDATE config SET value = ? WHERE key = ?", (json.dumps([os.environ["OPENROUTER_API_KEY"]]), "openai.api_keys")); db.commit()'
         exec bash start.sh
     labels:
       caddy: chat.kfreitag.ca

@@ -12,7 +12,7 @@ The flake only sees git-tracked files, so `git add` new files before building
 
 Dotfiles under `dotfiles/` are symlinked from the live checkout, so edits apply without a rebuild (`dotfiles/base` shared, later overlays win)
 
-Secrets are committed age files; host keys and access are declared in `secrets/secrets.nix`
+Secrets are committed age files; access is declared in `secrets/agenix-rules.nix` and each host's post-quantum public key lives in `secrets/keys/<host>.pub`
 
 Do not write comments - no explanations, section headers, rationale, or narration in code, config, or scripts
 

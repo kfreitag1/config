@@ -6,7 +6,7 @@ services:
     environment:
       BASE_URL: https://send.kfreitag.ca
       TRUST_PROXY: "true"
-      AUTH_SECRET_FILE: /run/secrets/oidc-client-secret
+      AUTH_SECRET_FILE: /run/secrets/auth-secret
       OIDC_ISSUER: https://id.kfreitag.ca
       OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:?required}
       OIDC_CLIENT_SECRET_FILE: /run/secrets/oidc-client-secret
@@ -17,6 +17,7 @@ services:
       - ./data/db:/data/db
       - /mnt/cache/simple-transfer/files:/data/files
       - /run/agenix/simple-transfer-oidc-client-secret:/run/secrets/oidc-client-secret:ro
+      - /run/agenix/simple-transfer-auth-secret:/run/secrets/auth-secret:ro
     labels:
       caddy: send.kfreitag.ca
       caddy.reverse_proxy: "{{upstreams 3000}}"

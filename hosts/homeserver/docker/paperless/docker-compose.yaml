@@ -29,11 +29,12 @@ services:
       - ./export:/usr/src/paperless/export
       - ./consume:/usr/src/paperless/consume
       - /run/agenix/paperless-oidc-client-secret:/run/secrets/paperless-oidc-client-secret:ro
+      - /run/agenix/paperless-secret-key:/run/secrets/paperless-secret-key:ro
     entrypoint: >
       sh -c ' SECRET=$$(cat /run/secrets/paperless-oidc-client-secret) && export PAPERLESS_SOCIALACCOUNT_PROVIDERS=$$(echo "$$PAPERLESS_SOCIALACCOUNT_PROVIDERS" | sed "s|<client_secret>|$$SECRET|") && exec /init '
     environment:
       PAPERLESS_URL: https://docs.kfreitag.ca
-      PAPERLESS_SECRET_KEY_FILE: /run/secrets/paperless-oidc-client-secret
+      PAPERLESS_SECRET_KEY_FILE: /run/secrets/paperless-secret-key
       PAPERLESS_TIME_ZONE: America/Vancouver
       PAPERLESS_REDIS: redis://broker:6379
       PAPERLESS_TIKA_ENABLED: 1

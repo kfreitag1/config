@@ -7,7 +7,7 @@
 }:
 
 let
-  secrets = import ../secrets/secrets.nix;
+  secrets = import ../secrets/agenix-rules.nix;
 
   mine = lib.filterAttrs (_: secret: lib.elem hostName secret.hosts) secrets;
 in

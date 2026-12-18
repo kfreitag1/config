@@ -21,7 +21,7 @@ in
     owner = "root";
     group = "docker";
   };
-  age.identityPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+  age.identityPaths = [ "/etc/age/key.txt" ];
 
   home-manager.users.${config.kieran.primaryUser} = {
     kieran.dotfiles.overlays = [

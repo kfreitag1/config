@@ -25,4 +25,4 @@ This is a live production NixOS server serving Kieran's household (media, photos
 
 ## Secrets
 
-- agenix secrets in `secrets/`, declared in `secrets/secrets.nix`; decrypted with the host key `/etc/ssh/ssh_host_ed25519_key`, which must be listed for this host in `secrets/secrets.nix`
+- agenix secrets in `secrets/`, declared in `secrets/agenix-rules.nix`; decrypted with the post-quantum age identity `/etc/age/key.txt`, whose public key is `secrets/keys/homeserver.pub`

@@ -69,7 +69,7 @@
       wget
 
       inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ] ++ lib.optionals pkgs.stdenv.isLinux [
+    ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
       gcc
       wl-clipboard
     ];

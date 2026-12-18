@@ -30,7 +30,10 @@ in
         checkout = "${repoRoot}/dotfiles/homeserver";
       }
     ];
-    programs.ssh.enable = true;
+    programs.ssh = {
+      enable = true;
+      enableDefaultConfig = false;
+    };
     programs.rex = {
       enable = true;
     };

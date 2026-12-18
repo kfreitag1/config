@@ -17,6 +17,7 @@ let
     aurral = "/mnt/storage/media/music";
     arr = "/mnt/storage/media";
     audiobookshelf = "/mnt/storage/media";
+    immich = "/mnt/storage/immich";
     jellyfin = "/mnt/storage/media";
     paperless = "/mnt/storage/docs";
   };

@@ -251,6 +251,17 @@ do
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
     callback = function() vim.hl.on_yank() end,
   })
+
+  vim.api.nvim_create_autocmd('FileType', {
+    desc = 'Align wrapped markdown list items with their text',
+    group = vim.api.nvim_create_augroup('markdown-list-breakindent', { clear = true }),
+    pattern = 'markdown',
+    callback = function()
+      vim.opt_local.formatlistpat = [[^\s*\%([-*+]\|\d\+[.)]\)\s\+\%(\[.\]\s\+\)\?]]
+      vim.opt_local.breakindentopt = 'list:-1'
+      vim.opt_local.linebreak = true
+    end,
+  })
 end
 
 -- ============================================================
